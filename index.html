@@ -1,0 +1,1212 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="description" content="Instalator profesionist: montaj aer condiționat, instalații sanitare și termice, reparații electrice. Soluții complete pentru confortul casei tale.">
+  <meta name="theme-color" content="#2563eb">
+  <title>Instalații Sanitare, Electrice &amp; Climatizare | Cosmin</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  
+  <style>
+    /* ==========================================================================
+       RESET & BASE STYLES
+       ========================================================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      /* Palette Vibrantă & Luminoasă */
+      --brand-blue: #2563eb;
+      --brand-blue-dark: #1d4ed8;
+      --brand-blue-light: #60a5fa;
+      --brand-orange: #f59e0b;
+      --brand-orange-light: #fbbf24;
+      --brand-teal: #0d9488;
+      --brand-teal-light: #2dd4bf;
+      
+      /* Backgrounds & Text */
+      --bg-main: #f8fafc;
+      --bg-card: #ffffff;
+      --bg-alt: #f1f5f9;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --text-light: #94a3b8;
+      
+      /* Dimensions */
+      --mobile-bar-h: 75px;
+      --radius-sm: 12px;
+      --radius-md: 20px;
+      --radius-lg: 32px;
+      
+      /* Shadows */
+      --shadow-sm: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+      --shadow-md: 0 10px 25px -3px rgba(37, 99, 235, 0.08);
+      --shadow-lg: 0 20px 40px -5px rgba(37, 99, 235, 0.12);
+      --shadow-orange: 0 10px 25px -3px rgba(245, 158, 11, 0.25);
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, sans-serif;
+      color: var(--text-main);
+      background: var(--bg-main);
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      line-height: 1.6;
+    }
+
+    /* ==========================================================================
+       LOADER
+       ========================================================================== */
+    .loader {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: var(--bg-card);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: opacity 0.5s ease, visibility 0.5s ease;
+    }
+
+    .loader.hidden {
+      opacity: 0;
+      visibility: hidden;
+    }
+
+    .loader-spinner {
+      width: 50px;
+      height: 50px;
+      border: 4px solid var(--bg-alt);
+      border-top-color: var(--brand-blue);
+      border-right-color: var(--brand-orange);
+      border-radius: 50%;
+      animation: spin 1s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    /* ==========================================================================
+       ANIMATIONS
+       ========================================================================== */
+    .reveal { 
+      opacity: 0;
+      transform: translateY(30px); 
+      transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ==========================================================================
+       NAVIGATION (FARA BUTOANE, ULTRA CURAT)
+       ========================================================================== */
+    .nav {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 2.5rem 2rem;
+      z-index: 10;
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    .nav-brand {
+      font-size: 1.4rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #ffffff;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .nav-brand span {
+      color: var(--brand-orange-light);
+    }
+
+    .nav-zone {
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--brand-blue-dark);
+      background: rgba(255, 255, 255, 0.9);
+      padding: 0.5rem 1.2rem;
+      border-radius: 100px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    }
+
+    /* ==========================================================================
+       HERO SECTION (VIBRANT & COLORAT)
+       ========================================================================== */
+    .hero {
+      position: relative;
+      min-height: 95vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 10rem 1.5rem 6rem 1.5rem;
+      overflow: hidden;
+      background: var(--brand-blue);
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background-image: url('https://images.unsplash.com/photo-1581094288338-2314dddb7ece?auto=format&fit=crop&w=1920&q=90');
+      background-size: cover;
+      background-position: center;
+      z-index: 0;
+      animation: ambientZoom 25s ease-in-out infinite alternate;
+    }
+
+    @keyframes ambientZoom {
+      0% { transform: scale(1); }
+      100% { transform: scale(1.08); }
+    }
+
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      /* Degradeu intens cu trei culori pentru impact vizual maxim */
+      background: linear-gradient(
+        135deg, 
+        rgba(37, 99, 235, 0.92) 0%, 
+        rgba(13, 148, 136, 0.85) 50%, 
+        rgba(245, 158, 11, 0.88) 100%
+      );
+      z-index: 1;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 900px;
+    }
+
+    .hero-eyebrow {
+      display: inline-block;
+      font-size: 0.85rem;
+      font-weight: 800;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: #ffffff;
+      background: rgba(255, 255, 255, 0.15);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      padding: 0.5rem 1.5rem;
+      border-radius: 100px;
+      margin-bottom: 2rem;
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+    }
+
+    .hero h1 {
+      font-size: clamp(2.5rem, 6vw, 4.5rem);
+      font-weight: 900;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+      margin-bottom: 1.5rem;
+      color: #ffffff;
+      text-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+    }
+
+    .hero-motto {
+      font-size: clamp(1.1rem, 2.5vw, 1.4rem);
+      font-weight: 500;
+      color: rgba(255, 255, 255, 0.95);
+      max-width: 750px;
+      margin: 0 auto 3.5rem auto;
+      line-height: 1.6;
+    }
+
+    /* ==========================================================================
+       BUTTONS HIGH IMPACT
+       ========================================================================== */
+    .hero-ctas {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+      justify-content: center;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.9rem;
+      font-weight: 800;
+      padding: 1.2rem 2.8rem;
+      border-radius: 100px;
+      text-decoration: none;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .btn-primary {
+      background: var(--brand-orange);
+      color: #ffffff;
+      box-shadow: var(--shadow-orange);
+      border: 2px solid var(--brand-orange);
+    }
+
+    .btn-primary:hover {
+      background: #ffffff;
+      color: var(--brand-orange);
+      transform: translateY(-4px);
+      box-shadow: 0 15px 35px rgba(245, 158, 11, 0.3);
+    }
+
+    .btn-white {
+      background: #ffffff;
+      color: var(--brand-blue-dark);
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+      border: 2px solid #ffffff;
+    }
+
+    .btn-white:hover {
+      background: transparent;
+      color: #ffffff;
+      transform: translateY(-4px);
+    }
+
+    /* ==========================================================================
+       STATISTICS & TRUST BAR
+       ========================================================================== */
+    .trust-bar {
+      position: relative;
+      z-index: 3;
+      margin-top: -50px;
+      padding: 0 2rem;
+      max-width: 1200px;
+      width: 100%;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .trust-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1.5rem;
+      background: var(--bg-card);
+      padding: 2.5rem;
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-lg);
+      text-align: center;
+    }
+
+    .trust-item h4 {
+      font-size: 2.5rem;
+      font-weight: 900;
+      color: var(--brand-blue);
+      margin-bottom: 0.5rem;
+    }
+
+    .trust-item p {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    /* ==========================================================================
+       SERVICES LAYOUT ARCHITECTURE
+       ========================================================================== */
+    .section {
+      padding: 8rem 2rem;
+      position: relative;
+    }
+
+    .section-alt {
+      background: var(--bg-alt);
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 5rem;
+      max-width: 800px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .section-header .eyebrow {
+      font-size: 0.8rem;
+      font-weight: 800;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--brand-orange);
+      margin-bottom: 1rem;
+      display: block;
+    }
+
+    .section-header h2 {
+      font-size: clamp(2.2rem, 4vw, 3.2rem);
+      font-weight: 900;
+      color: var(--text-main);
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+    }
+
+    .section-header p {
+      color: var(--text-muted);
+      margin-top: 1.5rem;
+      font-size: 1.15rem;
+    }
+
+    /* GRID DE SERVICII COMPLEX */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+      gap: 2.5rem;
+    }
+
+    .service-card {
+      background: var(--bg-card);
+      border-radius: var(--radius-md);
+      padding: 3.5rem 2.5rem;
+      box-shadow: var(--shadow-sm);
+      border: 1px solid rgba(37, 99, 235, 0.05);
+      transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .service-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 6px;
+      background: linear-gradient(90deg, var(--brand-blue), var(--brand-teal));
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.4s ease;
+    }
+
+    .service-card.orange::before {
+      background: linear-gradient(90deg, var(--brand-orange), #ef4444);
+    }
+
+    .service-card:hover {
+      transform: translateY(-8px);
+      box-shadow: var(--shadow-lg);
+      border-color: transparent;
+    }
+
+    .service-card:hover::before {
+      transform: scaleX(1);
+    }
+
+    .card-icon-wrapper {
+      width: 80px;
+      height: 80px;
+      border-radius: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 2rem;
+      background: rgba(37, 99, 235, 0.08);
+      color: var(--brand-blue);
+    }
+
+    .service-card.orange .card-icon-wrapper {
+      background: rgba(245, 158, 11, 0.1);
+      color: var(--brand-orange);
+    }
+
+    .card-icon-wrapper svg {
+      width: 40px;
+      height: 40px;
+      fill: currentColor;
+    }
+
+    .service-card h3 {
+      font-size: 1.6rem;
+      font-weight: 800;
+      color: var(--text-main);
+      margin-bottom: 1.5rem;
+      letter-spacing: -0.01em;
+    }
+
+    .service-list {
+      list-style: none;
+    }
+
+    .service-list li {
+      font-size: 1.05rem;
+      color: var(--text-muted);
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+      font-weight: 500;
+    }
+
+    .service-list li svg {
+      width: 24px;
+      height: 24px;
+      flex-shrink: 0;
+      fill: var(--brand-teal);
+      margin-top: 2px;
+    }
+
+    /* ==========================================================================
+       HIGH IMPACT BANNER (OFERTA / PRETURI)
+       ========================================================================== */
+    .impact-banner {
+      background: linear-gradient(135deg, var(--brand-blue-dark) 0%, var(--brand-blue) 100%);
+      border-radius: var(--radius-lg);
+      padding: 5rem 3rem;
+      text-align: center;
+      color: #ffffff;
+      box-shadow: 0 25px 50px -12px rgba(37, 99, 235, 0.35);
+      position: relative;
+      overflow: hidden;
+      margin-top: 4rem;
+    }
+
+    .impact-banner::after {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 60%);
+      pointer-events: none;
+    }
+
+    .impact-banner h3 {
+      font-size: 2.5rem;
+      font-weight: 900;
+      margin-bottom: 1.5rem;
+      position: relative;
+      z-index: 2;
+    }
+
+    .impact-banner p {
+      font-size: 1.2rem;
+      color: rgba(255, 255, 255, 0.9);
+      max-width: 700px;
+      margin: 0 auto 2.5rem auto;
+      line-height: 1.6;
+      position: relative;
+      z-index: 2;
+    }
+
+    /* ==========================================================================
+       FAQ SECTION
+       ========================================================================== */
+    .faq-container {
+      max-width: 850px;
+      margin: 0 auto;
+    }
+
+    .faq-item {
+      background: var(--bg-card);
+      border: 1px solid rgba(0,0,0,0.05);
+      border-radius: var(--radius-sm);
+      margin-bottom: 1rem;
+      overflow: hidden;
+      transition: all 0.3s ease;
+    }
+
+    .faq-item.active {
+      border-color: var(--brand-blue);
+      box-shadow: var(--shadow-md);
+    }
+
+    .faq-question {
+      width: 100%;
+      text-align: left;
+      padding: 1.5rem 2rem;
+      background: transparent;
+      border: none;
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--text-main);
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: inherit;
+    }
+
+    .faq-icon {
+      width: 24px;
+      height: 24px;
+      fill: var(--brand-blue);
+      transition: transform 0.3s ease;
+    }
+
+    .faq-item.active .faq-icon {
+      transform: rotate(180deg);
+    }
+
+    .faq-answer {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.4s cubic-bezier(0, 1, 0, 1);
+      background: #fafafa;
+    }
+
+    .faq-answer-content {
+      padding: 0 2rem 1.5rem 2rem;
+      color: var(--text-muted);
+      line-height: 1.7;
+      font-size: 1.05rem;
+    }
+
+    /* ==========================================================================
+       FOOTER
+       ========================================================================== */
+    .footer {
+      background: var(--text-main);
+      color: #ffffff;
+      padding: 6rem 2rem 3rem 2rem;
+      position: relative;
+    }
+
+    .footer-grid {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 4rem;
+      margin-bottom: 4rem;
+    }
+
+    .footer-brand h4 {
+      font-size: 1.8rem;
+      font-weight: 900;
+      margin-bottom: 1.5rem;
+    }
+
+    .footer-brand span {
+      color: var(--brand-orange);
+    }
+
+    .footer-brand p {
+      color: var(--text-light);
+      line-height: 1.7;
+    }
+
+    .footer-links h5 {
+      font-size: 1.2rem;
+      font-weight: 700;
+      margin-bottom: 1.5rem;
+      color: #ffffff;
+    }
+
+    .footer-links ul {
+      list-style: none;
+    }
+
+    .footer-links li {
+      margin-bottom: 1rem;
+    }
+
+    .footer-links a {
+      color: var(--text-light);
+      text-decoration: none;
+      transition: color 0.3s ease;
+    }
+
+    .footer-links a:hover {
+      color: var(--brand-teal-light);
+    }
+
+    .footer-bottom {
+      text-align: center;
+      padding-top: 3rem;
+      border-top: 1px solid rgba(255,255,255,0.1);
+      color: var(--text-light);
+      font-size: 0.9rem;
+    }
+
+    /* ==========================================================================
+       MOBILE STICKY BAR & DESKTOP FLOATING BUTTON
+       ========================================================================== */
+    .mobile-bar {
+      display: none;
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+      height: calc(var(--mobile-bar-h) + env(safe-area-inset-bottom));
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      padding: 0.8rem 1.5rem calc(0.8rem + env(safe-area-inset-bottom));
+      gap: 1rem;
+      border-top: 1px solid rgba(0,0,0,0.05);
+      box-shadow: 0 -10px 30px rgba(0,0,0,0.08);
+    }
+
+    .mobile-bar a {
+      flex: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 100px;
+      font-weight: 800;
+      font-size: 0.85rem;
+      text-decoration: none;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .mobile-bar .m-call {
+      background: var(--brand-blue);
+      color: #ffffff;
+    }
+
+    .mobile-bar .m-wa {
+      background: #25D366;
+      color: #ffffff;
+    }
+
+    .float-wa {
+      position: fixed;
+      bottom: 2.5rem;
+      right: 2.5rem;
+      background: #25D366;
+      color: #fff;
+      width: 65px;
+      height: 65px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      box-shadow: 0 15px 35px rgba(37, 211, 102, 0.3);
+      z-index: 999;
+      transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .float-wa:hover {
+      transform: scale(1.1) translateY(-5px);
+    }
+
+    .float-wa svg {
+      width: 32px;
+      height: 32px;
+      fill: currentColor;
+    }
+
+    /* ==========================================================================
+       MEDIA QUERIES
+       ========================================================================== */
+    @media (max-width: 768px) {
+      .float-wa {
+        display: none;
+      }
+      .mobile-bar {
+        display: flex;
+      }
+      body {
+        padding-bottom: calc(var(--mobile-bar-h) + env(safe-area-inset-bottom));
+      }
+      .nav {
+        padding: 1.5rem;
+      }
+      .hero {
+        padding: 8rem 1.5rem 5rem 1.5rem;
+      }
+      .trust-grid {
+        padding: 1.5rem;
+        gap: 2rem;
+      }
+      .section {
+        padding: 5rem 1.5rem;
+      }
+      .impact-banner {
+        padding: 3rem 1.5rem;
+      }
+      .footer-grid {
+        gap: 2.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ==========================================================================
+       PRELOADER
+       ========================================================================== -->
+  <div class="loader" id="loader">
+    <div class="loader-spinner"></div>
+  </div>
+
+  <!-- ==========================================================================
+       HEADER & HERO
+       ========================================================================== -->
+  <header class="hero">
+    <!-- Bara de navigare curată, fără butoane care distrag atenția -->
+    <nav class="nav">
+      <a href="#" class="nav-brand">
+        <!-- SVG Logo Simplu -->
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="var(--brand-orange)">
+          <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        Cosmin<span>Servicii</span>
+      </a>
+      <div class="nav-zone">Intervenții Rapide</div>
+    </nav>
+
+    <!-- Fundal Tematic cu Degradeu Intens -->
+    <div class="hero-bg"></div>
+    <div class="hero-overlay"></div>
+
+    <!-- Conținutul Principal (Hero) -->
+    <div class="hero-content">
+      <span class="hero-eyebrow">Soluții Mixte de Utilitate Casnică</span>
+      <h1>Instalații Sanitare, Electrice și Climatizare</h1>
+      <p class="hero-motto">
+        O singură echipă de încredere pentru toate nevoile casei tale. Oferim montaj și reparații la standarde înalte pentru aer condiționat, rețele sanitare și panouri electrice, cu prețuri corecte și de bun simț.
+      </p>
+      <div class="hero-ctas">
+        <a href="https://wa.me/40720327127" class="btn btn-primary" target="_blank" rel="noopener">Contactează-mă pe WhatsApp</a>
+        <a href="tel:+40720327127" class="btn btn-white">Apelează Direct: 0720 327 127</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==========================================================================
+       TRUST BADGES (EXPERIENȚĂ)
+       ========================================================================== -->
+  <section class="trust-bar reveal">
+    <div class="trust-grid">
+      <div class="trust-item">
+        <h4>13+</h4>
+        <p>Ani Experiență (din 2013)</p>
+      </div>
+      <div class="trust-item">
+        <h4>100%</h4>
+        <p>Prețuri Transparente</p>
+      </div>
+      <div class="trust-item">
+        <h4>3</h4>
+        <p>Domenii de Expertiză</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       SECȚIUNE SERVICII: AER CONDIȚIONAT & CLIMATIZARE
+       ========================================================================== -->
+  <section class="section" id="climatizare">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="eyebrow">Confort Termic</span>
+        <h2>Climatizare &amp; Pompe de Căldură</h2>
+        <p>Pregătim locuința pentru orice anotimp. Executăm lucrări complexe de montaj și întreținere pentru aparate de aer condiționat și sisteme moderne de încălzire.</p>
+      </div>
+
+      <div class="services-grid reveal">
+        
+        <!-- Card 1: Montaj AC -->
+        <div class="service-card">
+          <div class="card-icon-wrapper">
+            <!-- Icon Aer Conditionat -->
+            <svg viewBox="0 0 24 24">
+              <path d="M22 6H2C1.4 6 1 6.4 1 7v6c0 .6.4 1 1 1h20c.6 0 1-.4 1-1V7c0-.6-.4-1-1-1zm-2 6H4V8h16v4zm-8-3h6v2h-6v-2zM4 16h16v2H4z"/>
+              <path d="M12 20c-1.1 0-2 .9-2 2h4c0-1.1-.9-2-2-2zM8 20c-1.1 0-2 .9-2 2h4c0-1.1-.9-2-2-2zM16 20c-1.1 0-2 .9-2 2h4c0-1.1-.9-2-2-2z"/>
+            </svg>
+          </div>
+          <h3>Montaj &amp; Mentenanță A.C.</h3>
+          <ul class="service-list">
+            <li>
+              <svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+              Montaj aer condiționat (toate mărcile)
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+              Încărcare cu freon și verificare traseu
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+              Curățare profundă cu soluții speciale
+            </li>
+          </ul>
+        </div>
+
+        <!-- Card 2: Pompe caldura -->
+        <div class="service-card">
+          <div class="card-icon-wrapper">
+            <!-- Icon Pompa -->
+            <svg viewBox="0 0 24 24">
+              <path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm0 18a8 8 0 1 1 8-8 8 8 0 0 1-8 8zm-1-13h2v6h-2zm0 8h2v2h-2z"/>
+              <circle cx="12" cy="12" r="3" fill="currentColor" opacity="0.5"/>
+            </svg>
+          </div>
+          <h3>Sisteme de Încălzire Moderne</h3>
+          <ul class="service-list">
+            <li>
+              <svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+              Instalare și mentenanță Pompe de Căldură
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+              Montaj sisteme încălzire în pardoseală
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+              Optimizarea consumului de energie
+            </li>
+          </ul>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       SECȚIUNE SERVICII: SANITARE & TERMICE
+       ========================================================================== -->
+  <section class="section section-alt" id="sanitare">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="eyebrow">Instalații Apa-Canal</span>
+        <h2>Instalații Sanitare și Termice Mixte</h2>
+        <p>De la schimbarea unei baterii de chiuvetă la reconfigurarea completă a băii sau a centralei termice, asigurăm o execuție rapidă și sigură.</p>
+      </div>
+
+      <div class="services-grid reveal">
+        
+        <!-- Card 3: Baie & Obiecte Sanitare -->
+        <div class="service-card">
+          <div class="card-icon-wrapper">
+            <!-- Icon Baterie -->
+            <svg viewBox="0 0 24 24">
+              <path d="M12 2c-3.3 0-6 2.7-6 6v3h2V8c0-2.2 1.8-4 4-4s4 1.8 4 4v2h2V8c0-3.3-2.7-6-6-6zM8 12c-1.1 0-2 .9-2 2v6c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2v-6c0-1.1-.9-2-2-2H8zm2 6h-2v-2h2v2zm4 0h-2v-2h2v2z"/>
+            </svg>
+          </div>
+          <h3>Băi &amp; Obiecte Sanitare</h3>
+          <ul class="service-list">
+            <li>
+              <svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+              Montaj/înlocuire baterii chiuvetă
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+              Instalare căzi de baie, lavoare, vase WC
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+              Reparații țevi, reductoare apă, canalizări
+            </li>
+          </ul>
+        </div>
+
+        <!-- Card 4: Termice & Centrale -->
+        <div class="service-card">
+          <div class="card-icon-wrapper">
+            <!-- Icon Calorifer / Foc -->
+            <svg viewBox="0 0 24 24">
+              <path d="M19 6h-2V4h-2v2H9V4H7v2H5c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2zm0 14H5V10h14v10zm-7-8c-2.8 0-5 2.2-5 5h2c0-1.7 1.3-3 3-3s3 1.3 3 3h2c0-2.8-2.2-5-5-5z"/>
+            </svg>
+          </div>
+          <h3>Instalații Termice Complexe</h3>
+          <ul class="service-list">
+            <li>
+              <svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+              Montaj, reparații și verificări centrale termice
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+              Centrale și boilere pe lemn sau electrice
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+              Montaj calorifere standard și port-prosop
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+              Instalare hidrofoare pentru alimentare
+            </li>
+          </ul>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       SECȚIUNE SERVICII: ELECTRICE
+       ========================================================================== -->
+  <section class="section" id="electrice">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="eyebrow">Electricitate Sigură</span>
+        <h2>Instalații Electrice Mixte</h2>
+        <p>Intervenții autorizate pentru remedierea defectelor și montajul aparatelor electrice de uz casnic.</p>
+      </div>
+
+      <div class="services-grid reveal">
+        
+        <!-- Card 5: Electric (Clasa Orange) -->
+        <div class="service-card orange" style="grid-column: 1 / -1; max-width: 600px; margin: 0 auto;">
+          <div class="card-icon-wrapper">
+            <!-- Icon Fulger -->
+            <svg viewBox="0 0 24 24">
+              <path d="M11 21h-1l1-7H7.5c-.58 0-.57-.32-.38-.66C7.67 12.24 9.02 9.8 11.2 6H13l-1 7h3.5c.49 0 .56.33.47.51l-.07.15C12.96 17.55 11 21 11 21z"/>
+            </svg>
+          </div>
+          <h3>Reparații &amp; Montaj Electric</h3>
+          <ul class="service-list">
+            <li>
+              <svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+              Modificări, reparații și actualizări panouri electrice
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+              Montaj prize, întrerupătoare și comutatoare
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+              Montaj corpuri de iluminat (lustre, aplice, spoturi)
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+              Montaj suport TV pe perete și mascări cabluri
+            </li>
+          </ul>
+        </div>
+
+      </div>
+
+      <!-- Banner de impact pentru preturi corecte -->
+      <div class="impact-banner reveal">
+        <h3>Prețuri discutabile, dictate de bun simț.</h3>
+        <p>Cred într-o colaborare onestă. Prețurile se stabilesc corect, la fața locului, strict în funcție de complexitatea intervenției, materialele folosite și timpul necesar lucrării. Fără costuri ascunse.</p>
+        <a href="tel:+40720327127" class="btn btn-primary" style="background: var(--brand-orange); border-color: var(--brand-orange);">Sună pentru Estimare</a>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       FAQ SECTION (COMPLEX)
+       ========================================================================== -->
+  <section class="section section-alt" id="faq">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="eyebrow">Transparență</span>
+        <h2>Întrebări Frecvente</h2>
+      </div>
+
+      <div class="faq-container reveal">
+        <!-- FAQ 1 -->
+        <div class="faq-item">
+          <button class="faq-question">
+            Se acordă garanție pentru montajul de aer condiționat?
+            <svg class="faq-icon" viewBox="0 0 24 24"><path d="M7 10l5 5 5-5z"/></svg>
+          </button>
+          <div class="faq-answer">
+            <div class="faq-answer-content">
+              Da, orice lucrare de montaj aer condiționat vine cu o verificare completă a traseului frigorific și o probă de funcționare, garantând etanșeitatea și performanța sistemului.
+            </div>
+          </div>
+        </div>
+
+        <!-- FAQ 2 -->
+        <div class="faq-item">
+          <button class="faq-question">
+            Cât durează o curățare cu soluții speciale a A.C.-ului?
+            <svg class="faq-icon" viewBox="0 0 24 24"><path d="M7 10l5 5 5-5z"/></svg>
+          </button>
+          <div class="faq-answer">
+            <div class="faq-answer-content">
+              În general, igienizarea profundă durează între 45 și 60 de minute. Folosesc soluții speciale antibacteriene care elimină mirosurile neplăcute și previn apariția mucegaiului în unitatea interioară.
+            </div>
+          </div>
+        </div>
+
+        <!-- FAQ 3 -->
+        <div class="faq-item">
+          <button class="faq-question">
+            Veniți cu materialele necesare pentru instalațiile sanitare?
+            <svg class="faq-icon" viewBox="0 0 24 24"><path d="M7 10l5 5 5-5z"/></svg>
+          </button>
+          <div class="faq-answer">
+            <div class="faq-answer-content">
+              În funcție de discuția telefonică preliminară, pot achiziționa eu materialele necesare (tevi, reductoare, robineți) prezentând bonul fiscal, sau putem folosi materialele deja cumpărate de dumneavoastră.
+            </div>
+          </div>
+        </div>
+
+        <!-- FAQ 4 -->
+        <div class="faq-item">
+          <button class="faq-question">
+            Efectuați și lucrări de canalizare?
+            <svg class="faq-icon" viewBox="0 0 24 24"><path d="M7 10l5 5 5-5z"/></svg>
+          </button>
+          <div class="faq-answer">
+            <div class="faq-answer-content">
+              Da, execut lucrări de canalizare, inclusiv montaj și reparații conducte de evacuare, desfundări și reconfigurări ale sistemului existent pentru a preveni blocajele viitoare.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       FLOATING BUTTONS
+       ========================================================================== -->
+  <!-- Desktop Contact Plutitor -->
+  <a href="https://wa.me/40720327127" class="float-wa" aria-label="Trimite mesaj pe WhatsApp" target="_blank" rel="noopener">
+    <svg viewBox="0 0 24 24">
+      <path d="M17.6 6.32A8.86 8.86 0 0 0 12.05 4a8.94 8.94 0 0 0-7.74 13.4L3 21l3.7-1.27a8.9 8.9 0 0 0 5.36 1.82H12a8.94 8.94 0 0 0 5.6-15.23zm-5.55 13.7a7.4 7.4 0 0 1-4.06-1.2l-.29-.17-2.2.75.74-2.14-.19-.29a7.42 7.42 0 0 1 11.7-9.04 7.36 7.36 0 0 1 2.18 5.25 7.43 7.43 0 0 1-7.88 6.84zm4.06-5.56c-.22-.11-1.31-.65-1.52-.72-.2-.08-.35-.11-.5.11-.15.21-.57.72-.7.86-.13.15-.26.16-.48.05a6.06 6.06 0 0 1-1.77-1.1 6.6 6.6 0 0 1-1.22-1.51c-.13-.22 0-.34.12-.46.11-.11.25-.29.37-.43.13-.15.17-.25.25-.42.08-.17.04-.31-.04-.43-.08-.11-.5-1.2-.69-1.65-.18-.43-.37-.37-.5-.38h-.43c-.15 0-.39.06-.6.29-.2.22-.78.76-.78 1.85s.8 2.14.91 2.29c.11.15 1.55 2.37 3.76 3.23 2.21.86 2.21.57 2.61.54.4-.04 1.31-.54 1.49-1.06.18-.51.18-.95.13-1.05-.06-.1-.22-.16-.44-.27z"/>
+    </svg>
+  </a>
+
+  <!-- Sticky Bar Mobil -->
+  <div class="mobile-bar">
+    <a href="tel:+40720327127" class="m-call">Sună Acum</a>
+    <a href="https://wa.me/40720327127" class="m-wa" target="_blank" rel="noopener">WhatsApp</a>
+  </div>
+
+  <!-- ==========================================================================
+       FOOTER COMPLEX
+       ========================================================================== -->
+  <footer class="footer">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <h4>Cosmin<span>Servicii</span></h4>
+        <p>Profesionalism, curățenie și prețuri corecte. Servicii integrate de climatizare, sanitare și electrice pentru locuința ta, executate la cele mai înalte standarde tehnice.</p>
+      </div>
+      
+      <div class="footer-links">
+        <h5>Servicii Oferite</h5>
+        <ul>
+          <li><a href="#climatizare">Montaj Aer Condiționat</a></li>
+          <li><a href="#climatizare">Mentenanță &amp; Freon</a></li>
+          <li><a href="#climatizare">Montaj Pompe Căldură</a></li>
+          <li><a href="#sanitare">Instalații Sanitare Mixte</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-links">
+        <h5>Mai Multe Soluții</h5>
+        <ul>
+          <li><a href="#sanitare">Montaj Centrale Termice</a></li>
+          <li><a href="#sanitare">Încălzire în Pardoseală</a></li>
+          <li><a href="#electrice">Reparații Panouri Electrice</a></li>
+          <li><a href="#electrice">Montaj Prize &amp; Lustre</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-links">
+        <h5>Contact Rapid</h5>
+        <ul>
+          <li style="color: var(--brand-teal-light); font-weight: 700; font-size: 1.1rem;">Tel: 0720 327 127</li>
+          <li>Disponibilitate extinsă.</li>
+          <li>Sunați pentru programare și cotație de preț.</li>
+        </ul>
+      </div>
+    </div>
+    
+    <div class="footer-bottom">
+      <p>&copy; <span id="current-year"></span> Cosmin Servicii. Toate drepturile rezervate.</p>
+    </div>
+  </footer>
+
+  <!-- ==========================================================================
+       SCRIPTS (LOGICA FAQ, ANIMATII, ETC)
+       ========================================================================== -->
+  <script>
+    // 1. Gestionare Preloader
+    window.addEventListener('DOMContentLoaded', function () {
+      setTimeout(function() {
+        var loader = document.getElementById('loader');
+        if (loader) { loader.classList.add('hidden'); }
+      }, 100); // Tranzitie foarte rapida pentru a nu bloca utilizatorul
+
+      // Setare an curent automat in footer
+      document.getElementById('current-year').textContent = new Date().getFullYear();
+    });
+
+    // 2. Intersection Observer pentru efectele de Reveal
+    var observerOptions = {
+      root: null,
+      rootMargin: '0px',
+      threshold: 0.1
+    };
+
+    var observer = new IntersectionObserver(function (entries, observer) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          observer.unobserve(entry.target); // Animam o singura data
+        }
+      });
+    }, observerOptions);
+
+    document.querySelectorAll('.reveal').forEach(function (element) {
+      observer.observe(element);
+    });
+
+    // 3. Logica pentru sectiunea de Intrebari Frecvente (FAQ)
+    var faqItems = document.querySelectorAll('.faq-item');
+    
+    faqItems.forEach(function (item) {
+      var questionBtn = item.querySelector('.faq-question');
+      
+      questionBtn.addEventListener('click', function () {
+        var isActive = item.classList.contains('active');
+        
+        // Inchide toate celelalte raspunsuri inainte de a-l deschide pe cel curent
+        faqItems.forEach(function (otherItem) {
+          otherItem.classList.remove('active');
+          var otherAnswer = otherItem.querySelector('.faq-answer');
+          otherAnswer.style.maxHeight = null;
+        });
+
+        // Toggle pentru elementul curent
+        if (!isActive) {
+          item.classList.add('active');
+          var answer = item.querySelector('.faq-answer');
+          // Calculam dinamic inaltimea pentru tranzitie lina
+          answer.style.maxHeight = answer.scrollHeight + "px";
+        }
+      });
+    });
+  </script>
+</body>
+</html>
